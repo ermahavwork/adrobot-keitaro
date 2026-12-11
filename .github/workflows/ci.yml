@@ -17,8 +17,8 @@ jobs:
       matrix:
         python: ["3.15"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
           cache: pip
@@ -35,10 +35,10 @@ jobs:
     name: Линтер и безопасность
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-python@v7
         with:
           python-version: "3.15"
           cache: pip
@@ -47,6 +47,6 @@ jobs:
       - run: bandit -q -c pyproject.toml -r app scripts
       - run: pip-audit -r requirements.txt
       - name: Поиск секретов в истории
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
